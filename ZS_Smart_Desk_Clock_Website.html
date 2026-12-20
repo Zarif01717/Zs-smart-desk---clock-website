@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZS Smart Desk Clock — Ultimate V4 World Edition</title>
+<meta name="claude:search" content="Product website for the ZS Smart Desk Clock, an ESP8266 and OLED desk clock with animated eyes. Has a 3D hero, world clocks, time converter, weather, OLED eye simulator, alarm demo, wiring diagram and Arduino source links. Looks like a neon tech product page.">
+<meta property="og:title" content="ZS Smart Desk Clock — Ultimate V4 World Edition"><meta property="og:type" content="website"><meta name="theme-color" content="#03050d"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%2780%27 font-size=%2780%27%3E%E2%8F%B1%3C/text%3E%3C/svg%3E"><meta name="description" content="ESP8266 + OLED smart desk clock with animated eyes, world clock, weather and alarms. By ZS Zarif.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;800&family=Sora:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050816;--bg2:#0a1030;--c:#22d3ee;--b:#3b82f6;--p:#a855f7;--t:#e6ecff;--m:#8b97c4;--g:rgba(255,255,255,.05);--bd:rgba(120,160,255,.22)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:radial-gradient(1200px 600px at 70% -10%,#1a1060 0,transparent 60%),var(--bg);color:var(--t);font:400 16px/1.6 Sora,system-ui,sans-serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(rgba(34,211,238,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(34,211,238,.06) 1px,transparent 1px);background-size:48px 48px;animation:grid 18s linear infinite;mask-image:linear-gradient(#000,transparent 90%)}
+@keyframes grid{to{background-position:0 48px}}
+h1,h2,h3{font-family:Orbitron,Sora,sans-serif;line-height:1.15}
+a{color:var(--c)}:focus-visible{outline:2px solid var(--c);outline-offset:3px}
+#loader{position:fixed;inset:0;z-index:99;background:var(--bg);display:grid;place-items:center;transition:opacity .6s}
+#loader div{font:800 1.4rem Orbitron;letter-spacing:.2em;color:var(--c);text-shadow:0 0 18px var(--c);animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.3}}
+nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;gap:18px;padding:12px 5vw;background:rgba(5,8,22,.7);backdrop-filter:blur(14px);border-bottom:1px solid var(--bd);padding-top:max(12px,env(safe-area-inset-top))}
+nav b{font:800 1rem Orbitron;color:var(--c);text-shadow:0 0 12px var(--c);margin-right:auto;white-space:nowrap}
+nav a{color:var(--m);text-decoration:none;font-size:.85rem}nav a:hover{color:var(--c)}
+@media(max-width:860px){nav a{display:none}}
+section{padding:96px 5vw 40px;max-width:1200px;margin:auto}
+section>h2{font-size:clamp(1.5rem,4vw,2.3rem);margin-bottom:8px}
+section>p.lead{color:var(--m);max-width:62ch;margin-bottom:28px}
+.card{background:var(--g);border:1px solid var(--bd);border-radius:18px;padding:20px;backdrop-filter:blur(16px);box-shadow:0 0 40px rgba(59,130,246,.08),inset 0 1px rgba(255,255,255,.08)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.btn{font:600 .9rem Sora;color:var(--t);background:linear-gradient(135deg,rgba(59,130,246,.35),rgba(168,85,247,.35));border:1px solid var(--bd);border-radius:12px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block;transition:.25s}
+.btn:hover{box-shadow:0 0 22px rgba(34,211,238,.45);transform:translateY(-2px)}
+.btn.on{background:linear-gradient(135deg,var(--b),var(--p))}
+input,select{background:rgba(0,0,0,.35);color:var(--t);border:1px solid var(--bd);border-radius:10px;padding:9px 12px;font:inherit;min-width:0}
+#hero{min-height:100vh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:10px;padding-top:90px}
+#hero h1{font-size:clamp(2.2rem,6vw,4.4rem);font-weight:800;background:linear-gradient(90deg,var(--c),var(--b),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 18px rgba(34,211,238,.35))}
+#hero p{color:var(--m);font-size:1.15rem;margin:14px 0 26px}#hero .row{display:flex;flex-wrap:wrap;gap:10px}
+#heroC{width:100%;height:min(70vh,520px);touch-action:pan-y}
+@media(max-width:860px){#hero{grid-template-columns:1fr}}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.clk{position:relative}.clk .t{font:800 1.9rem Orbitron;color:var(--c);text-shadow:0 0 14px rgba(34,211,238,.6)}
+.clk .n{font-weight:600}.clk small{color:var(--m);display:block}.clk .dn{position:absolute;top:16px;right:16px;font-size:1.3rem}
+.clk.sel{border-color:var(--c);box-shadow:0 0 28px rgba(34,211,238,.3)}.clk .x{position:absolute;bottom:12px;right:14px;background:none;border:0;color:var(--m);cursor:pointer}
+.two{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}@media(max-width:860px){.two{grid-template-columns:1fr}}
+#globeC{width:100%;height:340px}
+.wx big{font:800 3rem Orbitron;color:var(--c)}.fc{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:14px;text-align:center;font-size:.8rem}.fc div{background:rgba(0,0,0,.25);border-radius:10px;padding:8px 2px}
+.st{color:var(--m);padding:8px 0}.err{color:#fda4af}
+#oled{width:100%;max-width:512px;aspect-ratio:2/1;image-rendering:pixelated;background:#000;border:6px solid #1b2350;border-radius:10px;box-shadow:0 0 30px rgba(34,211,238,.25)}
+.al{display:grid;grid-template-columns:auto auto auto 1fr;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--bd)}
+.days{display:flex;gap:4px;flex-wrap:wrap}.days label{font-size:.75rem;padding:3px 7px;border:1px solid var(--bd);border-radius:8px;cursor:pointer}.days input{display:none}.days label:has(input:checked){background:var(--b)}
+.note{border-left:3px solid var(--p);padding:8px 14px;background:rgba(168,85,247,.1);border-radius:6px;margin:0 0 16px;font-size:.9rem}
+#ring{display:none;position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:30;text-align:center}
+svg.w text{fill:var(--t);font:12px Sora}svg.w .wire{stroke-dasharray:8 6;animation:dash 1.2s linear infinite;fill:none;stroke-width:3}@keyframes dash{to{stroke-dashoffset:-28}}
+.flow{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center}.flow .card{padding:10px 22px}.flow i{color:var(--c);font-style:normal}
+pre{background:#030512;border:1px solid var(--bd);border-radius:12px;padding:16px;overflow:auto;max-height:420px;font:12.5px/1.5 ui-monospace,Menlo,Consolas,monospace;tab-size:2}
+.k{color:#c084fc}.s{color:#86efac}.cm{color:#64748b}.nm{color:#fbbf24}
+details{padding:14px 0;border-bottom:1px solid var(--bd)}summary{cursor:pointer;font-weight:600}details p{color:var(--m);margin-top:8px}
+footer{margin-top:80px;padding:40px 5vw;text-align:center;border-top:1px solid var(--c);box-shadow:0 -10px 40px rgba(34,211,238,.2);padding-bottom:max(40px,env(safe-area-inset-bottom))}
+footer b{font:800 1.1rem Orbitron;background:linear-gradient(90deg,var(--c),var(--p),var(--c));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite}@keyframes sh{to{background-position:200%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+:root{--bg:#03050d;--bd:rgba(255,255,255,.09);--m:#9aa4c7}
+body{font-weight:300;letter-spacing:.005em}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(40vw 30vw at 12% 8%,rgba(59,130,246,.16),transparent 70%),radial-gradient(35vw 30vw at 90% 40%,rgba(168,85,247,.14),transparent 70%),radial-gradient(30vw 25vw at 40% 100%,rgba(34,211,238,.10),transparent 70%)}
+body::before{opacity:.5}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;font-weight:600;letter-spacing:-.035em}
+section{padding:130px 6vw 20px}
+section>h2{font-size:clamp(2rem,5vw,3.4rem);margin-bottom:14px;background:linear-gradient(180deg,#fff,#a9b6e8);-webkit-background-clip:text;background-clip:text;color:transparent}
+section>p.lead{font-size:1.1rem;margin-bottom:44px}
+nav{padding:14px 6vw;gap:26px;background:rgba(3,5,13,.65);border-bottom:1px solid var(--bd)}
+nav b{display:flex;align-items:center;gap:10px;font:600 .95rem Sora;letter-spacing:.14em;color:var(--t);text-shadow:none}
+nav b svg{width:26px;height:26px}
+nav a{font-size:.88rem;transition:color .2s}nav a.cta{display:inline-block;color:#05070f;padding:8px 18px}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.065),rgba(255,255,255,.015));border:1px solid var(--bd);border-radius:24px;padding:28px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9),inset 0 1px rgba(255,255,255,.08)}
+.btn{border-radius:999px;background:rgba(255,255,255,.04);padding:12px 24px;font-weight:600}
+.btn:hover{background:rgba(255,255,255,.1);box-shadow:0 0 0 1px rgba(34,211,238,.5),0 10px 40px -10px rgba(34,211,238,.5)}
+.btn.on{background:#fff;color:#05070f;border-color:#fff}.btn.on:hover{background:#e0f7ff}
+input,select{border-radius:12px;background:rgba(255,255,255,.04)}
+#hero{padding-top:120px}
+#hero h1{font-weight:600;letter-spacing:-.045em;line-height:1.02;background:linear-gradient(180deg,#fff 30%,#8fa3ff);-webkit-background-clip:text;background-clip:text;filter:none;font-size:clamp(2.6rem,7vw,5.4rem)}
+#hero p{font-size:1.2rem;font-weight:300;max-width:34ch}
+.badge{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--bd);border-radius:999px;padding:6px 14px;font-size:.8rem;color:var(--m);background:rgba(255,255,255,.04);margin-bottom:24px}
+.badge i{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 10px #34d399}
+.stats{display:grid;grid-template-columns:repeat(4,auto);gap:0;margin-top:44px;border-top:1px solid var(--bd);padding-top:22px;max-width:520px}
+.stats div{padding-right:18px;margin-right:18px;border-right:1px solid var(--bd)}.stats div:last-child{border:0}
+.stats b{display:block;font:600 1.5rem Orbitron;color:#fff}.stats span{font-size:.75rem;color:var(--m)}
+@media(max-width:560px){.stats{grid-template-columns:1fr 1fr;gap:16px}.stats div{border:0}}
+.spec{width:100%;border-collapse:collapse}.spec th,.spec td{text-align:left;padding:16px 4px;border-bottom:1px solid var(--bd);vertical-align:top}.spec th{width:34%;font-weight:400;color:var(--m)}.spec td{font-weight:600}
+.feat{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px}.feat .card h3{font-size:1.15rem;margin-bottom:8px}.feat .card p{color:var(--m)}
+.clk .t{font-size:2rem;color:#fff;text-shadow:none}.clk.sel{box-shadow:0 0 0 1px var(--c),0 20px 60px -20px rgba(34,211,238,.5)}
+.wx big{color:#fff}
+footer{margin-top:120px;padding:70px 6vw 40px;text-align:left;border-top:1px solid var(--bd);box-shadow:none;background:linear-gradient(180deg,transparent,rgba(59,130,246,.06))}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:34px;max-width:1200px;margin:auto}@media(max-width:760px){.fg{grid-template-columns:1fr 1fr}}
+.fg h4{font:600 .85rem Sora;margin-bottom:12px}.fg a{display:block;color:var(--m);text-decoration:none;padding:3px 0;font-size:.9rem}.fg a:hover{color:var(--c)}.fg p{color:var(--m);font-size:.9rem;max-width:34ch}
+.fb{max-width:1200px;margin:44px auto 0;padding-top:22px;border-top:1px solid var(--bd);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;color:var(--m);font-size:.82rem}
+
+/* v3: vivid neon, lightweight, extra 3D */
+body{font-weight:400}
+h1,h2,h3{font-family:Orbitron,Sora,sans-serif;font-weight:800;letter-spacing:0}
+section>h2{background:linear-gradient(90deg,var(--c),var(--b),var(--p));-webkit-background-clip:text;background-clip:text;color:transparent;font-size:clamp(1.6rem,4.5vw,2.6rem)}
+section{padding:100px 5vw 20px}
+#hero h1{font-weight:800;letter-spacing:0;background:linear-gradient(90deg,#22d3ee,#3b82f6,#a855f7);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 20px rgba(34,211,238,.45));font-size:clamp(2.2rem,6vw,4.4rem);line-height:1.1}
+.card{border:1px solid rgba(34,211,238,.25);border-radius:18px;box-shadow:0 0 34px rgba(59,130,246,.18),inset 0 1px rgba(255,255,255,.1);transition:transform .15s ease-out,box-shadow .3s;transform-style:preserve-3d;will-change:transform}
+.card:hover{box-shadow:0 0 44px rgba(168,85,247,.3),inset 0 1px rgba(255,255,255,.12)}
+.btn{background:linear-gradient(135deg,rgba(59,130,246,.4),rgba(168,85,247,.4));border-radius:12px}
+.btn.on,.btn.on:hover{background:linear-gradient(135deg,#3b82f6,#a855f7);color:#fff;border-color:transparent}
+.clk .t{color:var(--c);text-shadow:0 0 14px rgba(34,211,238,.6)}.wx big{color:var(--c)}
+nav b{color:var(--c);text-shadow:0 0 12px var(--c);font-family:Orbitron}
+.stats b{color:var(--c)}
+#theme{background:none;border:1px solid var(--bd);border-radius:999px;color:var(--t);cursor:pointer;padding:6px 12px}
+@media(max-width:700px){.card,nav{backdrop-filter:none}}
+html.light{--bg:#eef3ff;--t:#0b1330;--m:#46557f;--g:rgba(255,255,255,.75);--bd:rgba(40,70,160,.2);--c:#0891b2}
+html.light body::before{opacity:.35}html.light nav{background:rgba(238,243,255,.85)}
+html.light .card{background:rgba(255,255,255,.8);box-shadow:0 10px 40px rgba(40,70,160,.15)}
+html.light input,html.light select{background:#fff;color:var(--t)}
+html.light pre{background:#fff;color:#0b1330}html.light .k{color:#7c3aed}html.light .s{color:#15803d}html.light .nm{color:#b45309}
+html.light .fc div{background:rgba(40,70,160,.08)}html.light #loader{background:#eef3ff}
+html.light svg.w text{fill:#0b1330}html.light svg.w rect:not([stroke="#22d3ee"]){fill:#dbe6ff}
+html.light .btn{color:var(--t)}html.light .btn.on{color:#fff}html.light footer{background:none}
+
+#pg{position:fixed;top:0;left:0;height:3px;width:0;z-index:40;background:linear-gradient(90deg,var(--c),var(--p));box-shadow:0 0 12px var(--c)}
+.skip{position:absolute;left:-999px}.skip:focus{left:10px;top:10px;z-index:60;background:#fff;color:#000;padding:8px 14px;border-radius:8px}
+.phone{max-width:300px;margin:auto;border:8px solid #1b2350;border-radius:34px;padding:16px;background:#050816;min-height:420px}
+.phone .bar{font-size:.7rem;color:var(--m);text-align:center;margin-bottom:10px}.phone h4{font:700 .95rem Orbitron;color:var(--c);margin-bottom:10px}
+.phone .tabs{display:flex;gap:6px;margin-bottom:12px}.phone .tabs button{flex:1;font-size:.72rem;padding:6px 2px}
+.phone label{display:block;font-size:.78rem;color:var(--m);margin:8px 0 3px}.phone input,.phone select{width:100%}
+.tbl{width:100%;border-collapse:collapse;margin:8px 0}.tbl td,.tbl th{padding:7px 4px;border-bottom:1px solid var(--bd);text-align:left;font-size:.85rem}.tbl th{color:var(--m);font-weight:400}
+.big{font:800 2.2rem Orbitron;color:var(--c)}
+</style></head><body><a class="skip" href="#features">Skip to content</a><div id="pg"></div>
+<div id="loader"><div>ZS BOOTING…</div></div>
+<nav><b><svg viewBox="0 0 32 32" fill="none"><rect x="2" y="6" width="28" height="20" rx="6" stroke="#22d3ee" stroke-width="2"/><circle cx="11" cy="16" r="2.5" fill="#fff"/><circle cx="21" cy="16" r="2.5" fill="#fff"/></svg>ZS SMART CLOCK</b><a href="#features">Features</a><a href="#world">World Clock</a><a href="#tools">Tools</a><a href="#weather">Weather</a><a href="#eyes">Eyes</a><a href="#alarms">Alarms</a><a href="#hardware">Hardware</a><a href="#source">Source</a><a href="#faq">FAQ</a><button id="theme" aria-label="Toggle light or dark theme">☀️</button><a class="btn on cta" href="#source">Get the code</a></nav>
+
+<section id="hero">
+ <div><span class="badge"><i></i>V4 World Edition · Open source</span><h1>TIME BEYOND BORDERS</h1><p>Your Personal Intelligent World Clock.</p>
+ <div class="row"><a class="btn on" href="#features">Explore Features</a><a class="btn" href="#world">Worldwide Clock</a><a class="btn" href="#source">View Source Code</a><a class="btn" href="#hardware">Explore Hardware</a></div><div class="stats"><div><b>128×64</b><span>OLED</span></div><div><b>5</b><span>Alarms</span></div><div><b>I²C</b><span>Display bus</span></div><div><b>MIT</b><span>License</span></div></div></div>
+ <canvas id="heroC" aria-label="3D model of the ZS Smart Desk Clock showing time, eyes, weather and Wi-Fi status" role="img"></canvas>
+</section>
+
+<section id="features"><h2>Project overview</h2>
+<p class="lead">An ESP8266 NodeMCU drives a 128×64 SSD1306 OLED that shows the time, date, weather and a pair of animated eyes. It detects your location over Wi-Fi, syncs the time and fetches weather by itself.</p>
+<table class="spec"><tr><th>Controller</th><td>ESP8266 NodeMCU ESP-12E, Wi-Fi</td></tr><tr><th>Display</th><td>SSD1306 OLED, 128×64, I2C (D2 SDA, D1 SCL)</td></tr><tr><th>Audio</th><td>Buzzer on D5 / GPIO14</td></tr><tr><th>Alarms</th><td>5 slots, weekdays, snooze, hourly chime</td></tr><tr><th>Access point</th><td>ZS-SMART-CLOCK at 192.168.4.1</td></tr><tr><th>Language</th><td>Arduino C++</td></tr></table>
+<div class="feat"><div class="card"><h3>Always on time</h3><p>Syncs the clock over Wi-Fi and detects your location automatically.</p></div><div class="card"><h3>Weather at a glance</h3><p>Current conditions appear on the OLED beside the time.</p></div><div class="card"><h3>A face with personality</h3><p>Animated eyes blink, smile and get sleepy while you work.</p></div></div></section>
+
+<section id="world"><h2>Worldwide time</h2>
+<p class="lead">Live clocks use IANA time zones through the browser’s Intl API, so daylight saving is handled for you.</p>
+<div class="row" style="margin-bottom:14px"><input id="q" list="tzl" placeholder="Search a city or zone, e.g. Asia/Karachi" aria-label="Search time zones" style="flex:1;min-width:200px"><datalist id="tzl"></datalist>
+<button class="btn" id="add">Add clock</button><button class="btn" id="mine">My time zone</button><button class="btn" id="fmt">24-hour</button></div>
+<div class="two"><div class="grid" id="clocks" style="align-content:start"></div><div class="card"><canvas id="globeC" aria-label="Rotating 3D Earth with city markers" role="img"></canvas></div></div></section>
+
+<section id="tools"><h2>Time tools</h2><p class="lead">Convert a time between zones, or use the stopwatch and countdown timer.</p>
+<div class="two"><div class="card"><h3>Time zone converter</h3><div class="row" style="margin-top:12px"><select id="za" aria-label="From zone"></select><input id="ta" type="time" value="09:00" aria-label="Time"></div><div class="row" style="margin-top:10px"><select id="zb" aria-label="To zone"></select></div><p class="big" id="tr" style="margin-top:14px">--:--</p><p class="st" id="td"></p></div>
+<div class="card"><h3>Stopwatch &amp; timer</h3><p class="big" id="sw">00:00.0</p><div class="row"><button class="btn on" id="s1">Start</button><button class="btn" id="s2">Reset</button></div><p style="margin:16px 0 6px">Countdown (minutes)</p><div class="row"><input id="cm" type="number" min="1" max="180" value="5" style="width:80px"><button class="btn" id="c1">Start timer</button></div><p class="big" id="cd" style="margin-top:10px">05:00</p></div></div></section>
+<section id="portal"><h2>Wi-Fi setup portal</h2><p class="lead">The clock keeps its own access point. Join <b>ZS-SMART-CLOCK</b>, open <b>192.168.4.1</b> and the setup page appears. This is an illustration, not the real device page.</p>
+<div class="two"><div class="phone"><div class="bar">🔒 192.168.4.1</div><h4>ZS SMART CLOCK</h4><div class="tabs"><button class="btn on" data-p="0">Wi-Fi</button><button class="btn" data-p="1">Alarms</button><button class="btn" data-p="2">Display</button></div><div id="pp"></div></div>
+<div class="card"><h3>How to connect</h3><ol style="padding-left:18px;color:var(--m)"><li>Power the clock and wait for the eyes.</li><li>On your phone, join Wi-Fi <b>ZS-SMART-CLOCK</b>.</li><li>Open <b>192.168.4.1</b> in a browser.</li><li>Choose your home network so the clock can sync time and weather.</li></ol><p class="note" style="margin-top:16px">The exact options on the real page depend on the firmware version in the repository.</p></div></div></section>
+<section id="weather"><h2>Weather dashboard</h2>
+<p class="lead">Live data from Open-Meteo. Search a city or use your location.</p>
+<div class="row" style="margin-bottom:14px"><input id="wq" placeholder="City name" aria-label="City" style="flex:1;min-width:180px"><button class="btn" id="wgo">Search</button><button class="btn" id="wloc">Use my location</button><button class="btn" id="wu">°C</button></div>
+<div class="card wx" id="wx"><div class="st">Loading weather…</div></div></section>
+
+<section id="eyes"><h2>OLED eye lab</h2>
+<p class="lead">A 128×64 pixel simulation of the clock’s eye animations. Click the screen to make them react.</p>
+<div class="two"><canvas id="oled" width="128" height="64" aria-label="Simulated OLED with animated eyes" role="img"></canvas>
+<div class="card"><div class="row" id="ex"></div><p style="margin:14px 0 6px">Animation speed</p><input id="sp" type="range" min="0.3" max="3" step="0.1" value="1" aria-label="Animation speed">
+<label style="display:block;margin-top:14px"><input type="checkbox" id="auto" checked> Automatic expressions</label></div></div></section>
+
+<section id="alarms"><h2>Alarm system</h2>
+<div class="note"><b>Browser demo.</b> These controls only simulate the clock’s alarm logic in this page (and need this tab open). The real alarms run on the ESP8266 and are set on the device.</div>
+<div class="two"><div class="card" id="al"></div>
+<div class="card"><h3>Settings</h3><p style="margin:10px 0 4px">Alarm duration: <b id="dv">60</b> s</p><input id="dur" type="range" min="10" max="300" step="10" value="60">
+<label style="display:block;margin:14px 0"><input type="checkbox" id="chime"> Hourly chime</label>
+<p>Chime every <input id="cp" type="number" min="1" max="12" value="1" style="width:70px"> hour(s)</p>
+<p class="st" id="alst">Next check runs every second.</p></div></div>
+<div id="ring" class="card"><b>⏰ Alarm ringing</b><div class="row" style="margin-top:8px;justify-content:center"><button class="btn on" id="stop">Stop</button><button class="btn" id="snz">Snooze 5 min</button></div></div></section>
+
+<section id="hardware"><h2>Hardware &amp; wiring</h2>
+<div class="two"><svg class="w card" viewBox="0 0 420 300" role="img" aria-label="Wiring diagram"><rect x="20" y="40" width="130" height="220" rx="10" fill="#0d1840" stroke="#3b82f6"/><text x="85" y="70" text-anchor="middle">NodeMCU</text><text x="85" y="86" text-anchor="middle">ESP-12E</text>
+<rect x="290" y="40" width="110" height="130" rx="8" fill="#050816" stroke="#22d3ee"/><text x="345" y="70" text-anchor="middle">OLED 128×64</text><text x="345" y="86" text-anchor="middle">SSD1306</text>
+<rect x="300" y="215" width="90" height="50" rx="25" fill="#050816" stroke="#a855f7"/><text x="345" y="245" text-anchor="middle">Buzzer</text>
+<path class="wire" stroke="#22d3ee" d="M150 100H290"/><text x="170" y="94">D2/GPIO4 → SDA</text>
+<path class="wire" stroke="#3b82f6" d="M150 125H290"/><text x="170" y="119">D1/GPIO5 → SCL</text>
+<path class="wire" stroke="#f87171" d="M150 150H290"/><text x="190" y="144">3.3V → VCC</text>
+<path class="wire" stroke="#94a3b8" d="M150 175H290"/><text x="195" y="169">GND → GND</text>
+<path class="wire" stroke="#a855f7" d="M150 240H300"/><text x="170" y="234">D5/GPIO14 → +</text></svg>
+<div class="card"><h3>Parts</h3><ul style="padding-left:18px;color:var(--m)"><li>ESP8266 NodeMCU ESP-12E</li><li>SSD1306 OLED 128×64 (I2C)</li><li>Buzzer on D5</li><li>Wi-Fi network for time and weather</li></ul>
+<h3 style="margin-top:14px">Pin map</h3><table class="tbl"><tr><th>OLED SDA</th><td>D2 / GPIO4</td></tr><tr><th>OLED SCL</th><td>D1 / GPIO5</td></tr><tr><th>OLED VCC</th><td>3.3V</td></tr><tr><th>OLED GND</th><td>GND</td></tr><tr><th>Buzzer</th><td>D5 / GPIO14</td></tr></table><h3 style="margin-top:14px">How it works</h3><div class="flow" style="margin-top:10px"><div class="card">Wi-Fi connection</div><i>↓</i><div class="card">ESP8266 NodeMCU</div><i>↓</i><div class="card">Location detection</div><i>↓</i><div class="card">Time sync + weather API</div><i>↓</i><div class="card">OLED: eyes, clock, weather</div></div>
+<p style="margin-top:12px;color:var(--m)">A permanent access point <b>ZS-SMART-CLOCK</b> stays available at <b>192.168.4.1</b>.</p></div></div></section>
+
+<section id="source"><h2>C++ source code</h2>
+<p class="lead">Loaded live from the public repository. The code is shown exactly as stored there.</p>
+<div class="row" style="margin-bottom:12px"><a class="btn on" href="https://github.com/Zarif01717/Zs-smart-desk---clock-" target="_blank" rel="noopener">GitHub repository</a><a class="btn" href="https://raw.githubusercontent.com/Zarif01717/Zs-smart-desk---clock-/main/ZS_Smart_Desk_Clock_V4_World.ino" target="_blank" rel="noopener">Open raw file</a><button class="btn" id="cp1" disabled>Copy code</button><button class="btn" id="dl" disabled>Download .ino</button></div>
+<p class="st" id="srcst">Repository: Zarif01717/Zs-smart-desk---clock- · File: ZS_Smart_Desk_Clock_V4_World.ino · MIT license</p>
+<pre id="code" tabindex="0">Loading source…</pre>
+<div class="grid" style="margin-top:20px"><div class="card"><h3>Install</h3><ol style="padding-left:18px;color:var(--m)"><li>Install Arduino IDE and the ESP8266 board package.</li><li>Select NodeMCU 1.0 (ESP-12E Module).</li><li>Install the libraries the sketch’s #include lines list (OLED/graphics libraries).</li><li>Wire the parts as shown, upload, then join ZS-SMART-CLOCK and open 192.168.4.1.</li></ol></div></div></section>
+
+<section id="faq"><h2>FAQ</h2>
+<details><summary>Do these web controls operate the real clock?</summary><p>No. This site is a showcase and simulator. The clock is configured on the device itself.</p></details>
+<details><summary>Where do the times come from?</summary><p>From your browser’s IANA time zone data, updated every second.</p></details>
+<details><summary>Which file is the firmware?</summary><p>The repository currently holds ZS_Smart_Desk_Clock_V4_World.ino.</p></details>
+<h2 style="margin-top:40px">About ZS Zarif</h2><p class="lead">Maker from Khulna, Bangladesh, building ESP8266 and ESP32 projects served over Wi-Fi.</p></section>
+
+<footer><div class="fg"><div><b style="font:600 1rem Sora;letter-spacing:.12em">ZS SMART CLOCK</b><p style="margin-top:10px">A tiny ESP8266 desk clock with a face, a world map and a weather report. Designed &amp; Developed by ZS Zarif.</p></div>
+<div><h4>Explore</h4><a href="#world">World clock</a><a href="#weather">Weather</a><a href="#eyes">Eye lab</a><a href="#alarms">Alarms</a></div>
+<div><h4>Build</h4><a href="#hardware">Hardware</a><a href="#source">Source code</a><a href="#faq">FAQ</a></div>
+<div><h4>Project</h4><a href="https://github.com/Zarif01717/Zs-smart-desk---clock-" target="_blank" rel="noopener">GitHub repository</a><a href="https://github.com/Zarif01717" target="_blank" rel="noopener">Zarif01717</a></div></div>
+<div class="fb"><span>© 2026 ZS Zarif · MIT licensed</span><b style="font:600 .8rem Orbitron;background:linear-gradient(90deg,var(--c),var(--p),var(--c));background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 4s linear infinite">ZS SMART DESK CLOCK — ULTIMATE V4 WORLD EDITION</b></div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+const $=s=>document.querySelector(s),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const CITIES=[["Dhaka","Asia/Dhaka",23.8,90.4],["London","Europe/London",51.5,-.1],["New York","America/New_York",40.7,-74],["Tokyo","Asia/Tokyo",35.7,139.7],["Dubai","Asia/Dubai",25.2,55.3],["Sydney","Australia/Sydney",-33.9,151.2],["Paris","Europe/Paris",48.9,2.35],["Singapore","Asia/Singapore",1.35,103.8]];
+let h24=true,sel=0,clocks=CITIES.map(c=>({n:c[0],z:c[1],la:c[2],lo:c[3]}));
+const vis={hero:1,globe:1};["heroC","globeC"].forEach(id=>{const el=document.getElementById(id);el&&new IntersectionObserver(e=>vis[id==="heroC"?"hero":"globe"]=e[0].isIntersecting).observe(el)});
+const two=n=>String(n).padStart(2,'0');
+function parts(z,d=new Date()){const o={};new Intl.DateTimeFormat('en-GB',{timeZone:z,hour12:false,year:'numeric',month:'short',day:'2-digit',weekday:'long',hour:'2-digit',minute:'2-digit',second:'2-digit',timeZoneName:'longOffset'}).formatToParts(d).forEach(p=>o[p.type]=p.value);o.hour=o.hour==='24'?'00':o.hour;return o}
+function fmtT(p){let h=+p.hour;if(h24)return `${two(h)}:${p.minute}:${p.second}`;return `${h%12||12}:${p.minute}:${p.second} ${h<12?'AM':'PM'}`}
+/* OLED drawing */
+function eyes(c,ex,t,y=26,s=1){c.fillStyle='#fff';const blink=(t%4000)<140&&ex!=='sleepy'?1:0;
+[34,94].forEach(x=>{let w=26*s,h=24*s,yy=y;if(ex==='surprised'){w=20*s;h=32*s}if(ex==='sleepy')h=8*s;if(blink)h=3*s;
+const top=yy-h/2;c.beginPath();c.roundRect(x-w/2,top,w,h,Math.min(7,h/2));c.fill();
+if(ex==='happy'){c.fillStyle='#000';c.beginPath();c.arc(x,yy+h*.55,w*.55,0,7);c.fill();c.fillStyle='#fff'}
+if(ex==='normal'||ex==='surprised'){c.fillStyle='#000';const dx=Math.sin(t/900)*3;c.fillRect(x-3+dx,top+h/2-3,6,6);c.fillStyle='#fff'}})}
+function screen(c,t,p,ex){c.fillStyle='#000';c.fillRect(0,0,128,64);c.fillStyle='#fff';c.font='bold 16px monospace';c.textBaseline='top';c.fillText(`${p.hour}:${p.minute}`,2,1);c.font='8px monospace';c.fillText(`${p.weekday.slice(0,3)} ${p.day} ${p.month}`,70,2);c.fillText('WiFi',70,12);c.fillRect(96,14,2,4);c.fillRect(100,11,2,7);c.fillRect(104,8,2,10);
+eyes(c,ex,t,42,.8);c.font='8px monospace';c.fillText('28C',100,54)}
+/* Hero 3D */
+function scene(cv,fov,z){const r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,1.5));const s=new THREE.Scene(),cam=new THREE.PerspectiveCamera(fov,1,.1,100);cam.position.z=z;
+const rs=()=>{const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()};rs();addEventListener('resize',rs);return{r,s,cam}}
+let heroOK=false;
+try{const{r,s,cam}=scene($('#heroC'),40,7);heroOK=true;
+const oc=document.createElement('canvas');oc.width=128;oc.height=64;const ox=oc.getContext('2d'),tex=new THREE.CanvasTexture(oc);tex.magFilter=THREE.NearestFilter;
+const g=new THREE.Group();s.add(g);
+g.add(new THREE.Mesh(new THREE.BoxGeometry(4.4,2.8,.6),new THREE.MeshStandardMaterial({color:0x10183f,metalness:.7,roughness:.3})));
+const scr=new THREE.Mesh(new THREE.PlaneGeometry(3.6,1.8),new THREE.MeshBasicMaterial({map:tex}));scr.position.z=.31;g.add(scr);
+const base=new THREE.Mesh(new THREE.CylinderGeometry(.9,1.1,.2,32),new THREE.MeshStandardMaterial({color:0x1b2350,metalness:.8,roughness:.3}));base.position.y=-1.6;g.add(base);
+const edge=new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.4,2.8,.6)),new THREE.LineBasicMaterial({color:0x22d3ee}));g.add(edge);
+s.add(new THREE.AmbientLight(0x6677cc,.8));const l1=new THREE.PointLight(0x22d3ee,2,30);l1.position.set(-4,3,5);s.add(l1);const l2=new THREE.PointLight(0xa855f7,2,30);l2.position.set(4,-2,5);s.add(l2);
+const pg=new THREE.BufferGeometry(),pa=[];for(let i=0;i<(innerWidth<700?100:260);i++)pa.push((Math.random()-.5)*16,(Math.random()-.5)*10,(Math.random()-.5)*8);pg.setAttribute('position',new THREE.Float32BufferAttribute(pa,3));
+const pts=new THREE.Points(pg,new THREE.PointsMaterial({color:0x22d3ee,size:.04}));s.add(pts);const rings=[0,1,2].map(i=>{const m=new THREE.Mesh(new THREE.TorusGeometry(3.4+i*.7,.012,8,120),new THREE.MeshBasicMaterial({color:[0x22d3ee,0x3b82f6,0xa855f7][i],transparent:true,opacity:.75}));m.rotation.x=1.2+i*.3;s.add(m);return m});
+const chips=[];for(let i=0;i<10;i++){const c=new THREE.Mesh(new THREE.BoxGeometry(.25,.25,.06),new THREE.MeshStandardMaterial({color:0x22d3ee,emissive:0x0a5a70}));s.add(c);chips.push(c)}
+let mx=0,my=0;addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
+const exs=['normal','happy','sleepy','surprised'];
+(function loop(t){requestAnimationFrame(loop);if(!vis.hero)return;const sc=Math.min(scrollY/innerHeight,1);cam.position.z=7+sc*3;if(!RM){rings.forEach((m,i)=>m.rotation.z+=.003*(i+1));chips.forEach((c,i)=>{const a=t/1500+i*.63;c.position.set(Math.cos(a)*4,Math.sin(a*1.3)*1.2,Math.sin(a)*2);c.rotation.x=a;c.rotation.y=a*.7})}screen(ox,t,parts('Asia/Dhaka'),exs[Math.floor(t/3500)%4]);tex.needsUpdate=true;
+g.rotation.y+=((mx*.9)-g.rotation.y)*.05;g.rotation.x+=((my*.5)-g.rotation.x)*.05;if(!RM)g.position.y=Math.sin(t/900)*.1;pts.rotation.y=t/40000;r.render(s,cam)})(0)}catch(e){$('#heroC').outerHTML='<div class="card">3D view needs WebGL.</div>'}
+/* World clocks */
+function renderClocks(){const el=$('#clocks');el.innerHTML='';clocks.forEach((c,i)=>{const p=parts(c.z),day=+p.hour>=6&&+p.hour<18;const d=document.createElement('div');d.className='card clk'+(i===sel?' sel':'');d.tabIndex=0;d.innerHTML=`<span class="dn" aria-label="${day?'Day':'Night'}">${day?'☀️':'🌙'}</span><div class="n">${c.n}</div><small>${c.z}</small><div class="t"></div><small class="dt"></small><small>${p.timeZoneName.replace('GMT','UTC')||'UTC'}</small>${i>7?'<button class="x" aria-label="Remove">✕</button>':''}`;
+d.onclick=e=>{if(e.target.className==='x'){clocks.splice(i,1);sel=0;renderClocks();return}sel=i;rot(c);renderClocks()};d.onkeydown=e=>{if(e.key==='Enter')d.click()};el.appendChild(d)});tick()}
+function tick(){document.querySelectorAll('#clocks .clk').forEach((d,i)=>{const p=parts(clocks[i].z);d.querySelector('.t').textContent=fmtT(p);d.querySelector('.dt').textContent=`${p.weekday}, ${p.day} ${p.month} ${p.year}`})}
+setInterval(tick,1000);
+const zones=(Intl.supportedValuesOf?Intl.supportedValuesOf('timeZone'):CITIES.map(c=>c[1]));$('#tzl').innerHTML=zones.map(z=>`<option value="${z}">`).join('');
+function addZ(z){z=z.trim().replace(/ /g,'_');const m=zones.find(x=>x.toLowerCase()===z.toLowerCase())||zones.find(x=>x.toLowerCase().includes(z.toLowerCase()));if(!m){$('#q').setCustomValidity('x');$('#q').placeholder='No matching zone found';$('#q').value='';return}clocks.push({n:m.split('/').pop().replace(/_/g,' '),z:m,la:null,lo:null});sel=clocks.length-1;$('#q').value='';renderClocks()}
+$('#add').onclick=()=>addZ($('#q').value);$('#q').onkeydown=e=>{if(e.key==='Enter')addZ(e.target.value)};
+$('#mine').onclick=()=>addZ(Intl.DateTimeFormat().resolvedOptions().timeZone);
+$('#fmt').onclick=e=>{h24=!h24;e.target.textContent=h24?'24-hour':'12-hour';tick()};
+/* Globe */
+let rotTo=0,globe;
+function rot(c){if(c.lo!=null)rotTo=-c.lo*Math.PI/180}
+try{const{r,s,cam}=scene($('#globeC'),40,5.2);globe=new THREE.Group();s.add(globe);
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(1.5,40,28),new THREE.MeshBasicMaterial({color:0x0a1850,transparent:true,opacity:.85})));
+globe.add(new THREE.Mesh(new THREE.SphereGeometry(1.51,24,16),new THREE.MeshBasicMaterial({color:0x22d3ee,wireframe:true,transparent:true,opacity:.35})));
+s.add(new THREE.Mesh(new THREE.SphereGeometry(1.75,32,24),new THREE.MeshBasicMaterial({color:0x3b82f6,transparent:true,opacity:.12,side:THREE.BackSide})));const orb=new THREE.Mesh(new THREE.TorusGeometry(2.1,.012,8,100),new THREE.MeshBasicMaterial({color:0xa855f7}));orb.rotation.x=1.3;s.add(orb);CITIES.forEach(c=>{const la=c[2]*Math.PI/180,lo=c[3]*Math.PI/180;const m=new THREE.Mesh(new THREE.SphereGeometry(.05,10,10),new THREE.MeshBasicMaterial({color:0xa855f7}));m.position.set(1.52*Math.cos(la)*Math.sin(lo),1.52*Math.sin(la),1.52*Math.cos(la)*Math.cos(lo));globe.add(m)});
+let drag=false,px=0;const cv=$('#globeC');cv.onpointerdown=e=>{drag=true;px=e.clientX};addEventListener('pointerup',()=>drag=false);cv.onpointermove=e=>{if(drag){rotTo+=(e.clientX-px)*.01;px=e.clientX}};
+(function loop(){requestAnimationFrame(loop);if(!vis.globe)return;orb.rotation.z+=.01;if(!RM&&!drag)rotTo+=.002;globe.rotation.y+=(rotTo-globe.rotation.y)*.08;r.render(s,cam)})()}catch(e){$('#globeC').outerHTML='<p class="st">Globe needs WebGL.</p>'}
+renderClocks();
+/* Weather */
+let unit='C',W=null;
+const WC={0:['☀️','Clear'],1:['🌤️','Mostly clear'],2:['⛅','Partly cloudy'],3:['☁️','Overcast'],45:['🌫️','Fog'],48:['🌫️','Fog'],51:['🌦️','Drizzle'],53:['🌦️','Drizzle'],55:['🌦️','Drizzle'],61:['🌧️','Rain'],63:['🌧️','Rain'],65:['🌧️','Heavy rain'],71:['🌨️','Snow'],73:['🌨️','Snow'],75:['❄️','Heavy snow'],80:['🌧️','Showers'],81:['🌧️','Showers'],82:['⛈️','Violent showers'],95:['⛈️','Thunderstorm'],96:['⛈️','Thunderstorm'],99:['⛈️','Thunderstorm']};
+const cv=v=>unit==='C'?Math.round(v)+'°C':Math.round(v*9/5+32)+'°F';
+function showW(){if(!W)return;const{n,d}=W,c=d.current,w=WC[c.weather_code]||['❓','Unknown'],D=d.daily;
+$('#wx').innerHTML=`<div class="row" style="justify-content:space-between"><div><h3>${n}</h3><big>${w[0]} ${cv(c.temperature_2m)}</big><div>${w[1]}</div></div><div style="color:var(--m)">Humidity ${c.relative_humidity_2m}%<br>Wind ${c.wind_speed_10m} km/h<br>Sunrise ${D.sunrise[0].slice(11)}<br>Sunset ${D.sunset[0].slice(11)}</div></div><div class="fc">${D.time.map((t,i)=>`<div>${new Date(t+'T12:00').toLocaleDateString('en',{weekday:'short'})}<br>${(WC[D.weather_code[i]]||['❓'])[0]}<br>${cv(D.temperature_2m_max[i])}<br><span style="color:var(--m)">${cv(D.temperature_2m_min[i])}</span></div>`).join('')}</div>`}
+async function getW(n,la,lo){$('#wx').innerHTML='<div class="st">Loading weather…</div>';try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,relative_humidity_2m,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset&timezone=auto&forecast_days=5`);if(!r.ok)throw 0;W={n,d:await r.json(),la,lo};showW()}catch(e){$('#wx').innerHTML='<div class="st err">Live weather could not be reached from here. It works in the downloaded copy opened from your own device.</div>'+(window.claude?'<button class="btn" id="wcl">Get weather with Claude</button>':'')}}
+async function search(){const q=$('#wq').value.trim();if(!q)return;try{const r=await(await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name='+encodeURIComponent(q))).json();if(!r.results)return $('#wx').innerHTML='<div class="st err">No city found for “'+q.replace(/</g,'')+'”. Try another spelling.</div>';const x=r.results[0];getW(`${x.name}, ${x.country||''}`,x.latitude,x.longitude)}catch(e){$('#wx').innerHTML='<div class="st err">Search failed. Check your connection.</div>'}}
+async function viaClaude(){const b=$('#wx');b.innerHTML='<div class="st">Asking Claude to look it up…</div>';try{const sp=await claude.use('sample');if(!sp)throw 0;const q=$('#wq').value.trim()||'Khulna, Bangladesh';const j=await sp.json('Use web search to find the current weather in '+q+'. Reply with only JSON: {"place":"","temp_c":0,"condition":"","humidity":0,"wind_kmh":0,"sunrise":"HH:MM","sunset":"HH:MM","days":[{"d":"Mon","max_c":0,"min_c":0,"c":""}]} with 5 days.',{webSearch:true});const t=v=>cv(Number(v)||0);b.innerHTML=`<div class="row" style="justify-content:space-between"><div><h3>${esc(String(j.place||q))}</h3><big>${t(j.temp_c)}</big><div>${esc(String(j.condition||''))}</div></div><div style="color:var(--m)">Humidity ${Number(j.humidity)||0}%<br>Wind ${Number(j.wind_kmh)||0} km/h<br>Sunrise ${esc(String(j.sunrise||'-'))}<br>Sunset ${esc(String(j.sunset||'-'))}</div></div><div class="fc">${(j.days||[]).slice(0,5).map(d=>`<div>${esc(String(d.d))}<br>${t(d.max_c)}<br><span style="color:var(--m)">${t(d.min_c)}</span><br>${esc(String(d.c||''))}</div>`).join('')}</div><p class="st">Answer found by Claude through web search, not Open-Meteo.</p>`}catch(e){b.innerHTML='<div class="st err">Claude could not fetch the weather. Try again later.</div>'}}
+$('#wx').onclick=e=>{if(e.target.id==='wcl')viaClaude()};
+$('#wgo').onclick=search;$('#wq').onkeydown=e=>{if(e.key==='Enter')search()};
+$('#wu').onclick=e=>{unit=unit==='C'?'F':'C';e.target.textContent='°'+unit;showW()};
+function loc(){navigator.geolocation?navigator.geolocation.getCurrentPosition(p=>getW('Your location',p.coords.latitude,p.coords.longitude),()=>{$('#wx').innerHTML='<div class="st err">Location blocked. Search for a city instead.</div>'}):0}
+$('#wloc').onclick=loc;getW('Khulna, Bangladesh',22.82,89.55);setInterval(()=>W&&getW(W.n,W.la,W.lo),600000);
+/* Eye lab */
+let ex='normal',spd=1,auto=true;const EX=['normal','happy','sleepy','surprised','blink'];
+$('#ex').innerHTML=EX.map(e=>`<button class="btn" data-e="${e}">${e[0].toUpperCase()+e.slice(1)}</button>`).join('')+['clock','weather','wifi'].map(m=>`<button class="btn" data-m="${m}">${m[0].toUpperCase()+m.slice(1)} screen</button>`).join('');
+let sm='eyes';$('#ex').onclick=e=>{if(e.target.dataset.e){sm='eyes';ex=e.target.dataset.e;auto=false;$('#auto').checked=false}if(e.target.dataset.m)sm=e.target.dataset.m};
+$('#sp').oninput=e=>spd=+e.target.value;$('#auto').onchange=e=>auto=e.target.checked;
+$('#oled').onclick=()=>{ex='surprised';setTimeout(()=>ex='happy',600)};
+const oc2=$('#oled').getContext('2d');let T=0,last=0;
+(function loop(n){T+=(n-last)*spd;last=n;let e=ex;if(auto)e=EX[Math.floor(T/3000)%4];const bl=e==='blink';oc2.fillStyle='#000';oc2.fillRect(0,0,128,64);oc2.fillStyle='#fff';if(sm==='eyes'){eyes(oc2,bl?'normal':e,bl?0:T,32,1.2);if(bl){oc2.fillStyle='#fff';[34,94].forEach(x=>oc2.fillRect(x-13,31,26,3))}}else{const p=parts('Asia/Dhaka');oc2.textBaseline='top';if(sm==='clock'){oc2.font='bold 26px monospace';oc2.fillText(p.hour+':'+p.minute,8,10);oc2.font='9px monospace';oc2.fillText(p.weekday+' '+p.day+' '+p.month,8,44)}else if(sm==='weather'){oc2.font='bold 24px monospace';oc2.fillText('28C',8,8);oc2.font='9px monospace';oc2.fillText('Partly cloudy',8,38);oc2.fillText('Hum 70%  Wind 12',8,50);oc2.fillText('(sample)',84,8)}else{oc2.font='bold 12px monospace';oc2.fillText('ZS-SMART-CLOCK',8,8);oc2.font='9px monospace';oc2.fillText('AP: 192.168.4.1',8,28);oc2.fillText('WiFi: connected',8,42);oc2.fillText('(sample)',8,54)}}requestAnimationFrame(loop)})(0);
+/* Alarms */
+const DN=['S','M','T','W','T','F','S'];let AL=[0,1,2,3,4].map(i=>({on:false,h:7+i,m:0,d:[1,2,3,4,5]}));
+$('#al').innerHTML=AL.map((a,i)=>`<div class="al"><label><input type="checkbox" data-i="${i}" data-k="on"> Alarm ${i+1}</label><input type="time" data-i="${i}" data-k="t" value="${two(a.h)}:00" aria-label="Alarm ${i+1} time"><span></span><div class="days">${DN.map((d,j)=>`<label><input type="checkbox" data-i="${i}" data-k="d" data-j="${j}" ${a.d.includes(j)?'checked':''}>${d}</label>`).join('')}</div></div>`).join('');
+$('#al').onchange=e=>{const t=e.target,a=AL[t.dataset.i];if(t.dataset.k==='on')a.on=t.checked;if(t.dataset.k==='t'){[a.h,a.m]=t.value.split(':').map(Number)}if(t.dataset.k==='d'){const j=+t.dataset.j;a.d=t.checked?[...a.d,j]:a.d.filter(x=>x!==j)}};
+$('#dur').oninput=e=>$('#dv').textContent=e.target.value;
+let ctx,osc,ringTo,snooze=null,lastMin='';
+function beep(on){try{ctx=ctx||new AudioContext();if(on){osc=ctx.createOscillator();osc.frequency.value=880;osc.connect(ctx.destination);osc.start();setTimeout(()=>osc&&osc.stop(),180)}}catch(e){}}
+function ring(msg){$('#ring').style.display='block';$('#alst').textContent=msg;let k=0;clearInterval(ring.i);ring.i=setInterval(()=>beep(true),600);clearTimeout(ringTo);ringTo=setTimeout(stop,$('#dur').value*1000)}
+function stop(){clearInterval(ring.i);clearTimeout(ringTo);$('#ring').style.display='none';$('#alst').textContent='Stopped.'}
+$('#stop').onclick=stop;$('#snz').onclick=()=>{stop();snooze=Date.now()+300000;$('#alst').textContent='Snoozed for 5 minutes.'};
+setInterval(()=>{const n=new Date(),k=n.getHours()+':'+n.getMinutes();if(snooze&&Date.now()>=snooze){snooze=null;ring('Snooze ended.')}if(k===lastMin)return;lastMin=k;
+AL.forEach((a,i)=>{if(a.on&&a.h===n.getHours()&&a.m===n.getMinutes()&&a.d.includes(n.getDay()))ring('Alarm '+(i+1)+' (simulated)')});
+if($('#chime').checked&&n.getMinutes()===0&&n.getHours()%Math.max(1,+$('#cp').value||1)===0){beep(true);$('#alst').textContent='Hourly chime at '+two(n.getHours())+':00'}},1000);
+/* Source */
+const RAW='https://raw.githubusercontent.com/Zarif01717/Zs-smart-desk---clock-/main/ZS_Smart_Desk_Clock_V4_World.ino';let SRC='';
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function hl(s){return esc(s).replace(/(\/\/.*$)|("(?:[^"\\\n]|\\.)*")|\b(#include|#define|void|int|float|bool|char|const|String|if|else|for|while|return|static|unsigned|long|byte|uint8_t|true|false|struct|case|switch|break|delay|setup|loop)\b|\b(\d+\.?\d*)\b/gm,(m,c,st,k,n)=>c?`<span class="cm">${c}</span>`:st?`<span class="s">${st}</span>`:k?`<span class="k">${k}</span>`:`<span class="nm">${n}</span>`)}
+fetch(RAW).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{SRC=t;$('#code').innerHTML=hl(t);$('#cp1').disabled=$('#dl').disabled=false;$('#srcst').textContent='Loaded from GitHub (main branch): ZS_Smart_Desk_Clock_V4_World.ino'}).catch(()=>{$('#code').textContent='The source viewer needs internet access to GitHub, which this page may not have. Use Open raw file or the GitHub repository button to read or download the code.';$('#srcst').className='st err';$('#srcst').textContent='Live source unavailable right now.'});
+$('#cp1').onclick=async e=>{try{await navigator.clipboard.writeText(SRC);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy failed'}setTimeout(()=>e.target.textContent='Copy code',1500)};
+$('#dl').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([SRC],{type:'text/plain'}));a.download='ZS_Smart_Desk_Clock_V4_World.ino';a.click()};
+const root=document.documentElement;try{if(localStorage.th==='light')root.classList.add('light')}catch(e){}
+$('#theme').onclick=()=>{root.classList.toggle('light');try{localStorage.th=root.classList.contains('light')?'light':'dark'}catch(e){}};
+if(!RM&&matchMedia('(pointer:fine)').matches){let cur=null;document.addEventListener('pointermove',e=>{const c=e.target.closest&&e.target.closest('.feat .card,.clk,.wx');if(cur&&cur!==c)cur.style.transform='';cur=c;if(!c)return;const b=c.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;c.style.transform=`perspective(700px) rotateY(${x*10}deg) rotateX(${-y*10}deg) translateZ(6px)`});document.addEventListener('pointerleave',()=>cur&&(cur.style.transform=''))}
+
+const zs2=zones.slice(),mine=Intl.DateTimeFormat().resolvedOptions().timeZone;
+$('#za').innerHTML=$('#zb').innerHTML=zs2.map(z=>`<option>${z}</option>`).join('');$('#za').value=zs2.includes(mine)?mine:'Asia/Dhaka';$('#zb').value=zs2.includes('Europe/London')?'Europe/London':zs2[0];
+function off(z,d){const o={};new Intl.DateTimeFormat('en-US',{timeZone:z,hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric'}).formatToParts(d).forEach(p=>o[p.type]=+p.value);return Date.UTC(o.year,o.month-1,o.day,o.hour,o.minute,o.second)-Math.floor(d.getTime()/1000)*1000}
+function conv(){const [h,m]=($('#ta').value||'00:00').split(':').map(Number),n=new Date(),g=Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate(),h,m);let t=g-off($('#za').value,new Date(g));t=g-off($('#za').value,new Date(t));const p=parts($('#zb').value,new Date(t));$('#tr').textContent=p.hour+':'+p.minute;$('#td').textContent=p.weekday+', '+p.day+' '+p.month+' · '+p.timeZoneName.replace('GMT','UTC')}
+['za','zb','ta'].forEach(i=>$('#'+i).oninput=conv);conv();
+let sw0=0,swI;$('#s1').onclick=e=>{if(swI){clearInterval(swI);swI=0;e.target.textContent='Start'}else{const b=Date.now()-sw0;swI=setInterval(()=>{sw0=Date.now()-b;const x=sw0/1000;$('#sw').textContent=two(Math.floor(x/60))+':'+two(Math.floor(x%60))+'.'+Math.floor(x%1*10)},100);e.target.textContent='Pause'}};
+$('#s2').onclick=()=>{clearInterval(swI);swI=0;sw0=0;$('#sw').textContent='00:00.0';$('#s1').textContent='Start'};
+let cI;$('#c1').onclick=()=>{clearInterval(cI);let e=Date.now()+Math.max(1,+$('#cm').value||1)*60000;cI=setInterval(()=>{const l=Math.max(0,Math.round((e-Date.now())/1000));$('#cd').textContent=two(Math.floor(l/60))+':'+two(l%60);if(!l){clearInterval(cI);beep(true);setTimeout(()=>beep(true),400);setTimeout(()=>beep(true),800)}},250)};
+const PP=['<label>Network name</label><select><option>Home Wi-Fi</option><option>Office</option></select><label>Password</label><input type="password" placeholder="••••••••" aria-label="Password"><p class="st">Preview only</p>','<label>Alarm 1</label><input type="time" value="07:00"><label>Snooze</label><input value="5 minutes" readonly><p class="st">Preview only</p>','<label>Eyes</label><select><option>Automatic</option><option>Happy</option><option>Sleepy</option></select><label>Time format</label><select><option>24-hour</option><option>12-hour</option></select><p class="st">Preview only</p>'];
+$('#pp').innerHTML=PP[0];document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('#pp').innerHTML=PP[b.dataset.p]});
+addEventListener('scroll',()=>{$('#pg').style.width=(scrollY/(document.documentElement.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+addEventListener('load',()=>{gsap.to('#loader',{opacity:0,duration:.6,delay:.5,onComplete:()=>$('#loader').remove()});if(!RM)gsap.from('#hero h1',{y:40,opacity:0,duration:1,delay:.8})});
+</script></body></html>
